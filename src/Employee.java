@@ -1,7 +1,7 @@
 /*
  * Name: Dustin Peukert
- * Date: 4/12/26
- * 
+ * Date: 4/19/26
+ *
  * This is the base Employee class. It stores general employee
  * information and is used to demonstrate inheritance.
 */
@@ -16,7 +16,7 @@ public class Employee {
     private ContactInfo contactInfo;
 
     public Employee(int employeeId, String firstName, String lastName,
-    String department, ContactInfo contactInfo) {
+                    String department, ContactInfo contactInfo) {
         this.employeeId = employeeId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -67,8 +67,8 @@ public class Employee {
     @Override
     public String toString() {
         return "Employee ID: " + employeeId + "\n"
-        + "Name: " + firstName + " " + lastName + "\n"
-        + "Department: " + department + "\n"
-        + contactInfo;
+                + "Name: " + firstName + " " + lastName + "\n"
+                + "Department: " + department + "\n"
+                + contactInfo;
     }
 }
