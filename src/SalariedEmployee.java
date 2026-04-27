@@ -1,20 +1,32 @@
 /*
  * Name: Dustin Peukert
- * Date: 4/19/26
+ * Date: 4/26/26
  *
- * This class extends Employee and represents a salaried
- * employee. It demonstrates inheritance and implements
- * the Payable interface for project week 2.
-*/
+ * This class represents salaried employees.
+ * It inherits from Employee, uses constructor overloading,
+ * and calculates pay based on annual salary.
+ */
 
-public class SalariedEmployee extends Employee implements Payable {
+public class SalariedEmployee extends Employee {
     private double annualSalary;
 
+    // Full constructor
     public SalariedEmployee(int employeeId, String firstName, String lastName,
                             String department, ContactInfo contactInfo,
                             double annualSalary) {
         super(employeeId, firstName, lastName, department, contactInfo);
         this.annualSalary = annualSalary;
+    }
+
+    // Partial constructor
+    public SalariedEmployee(int employeeId, String firstName, String lastName) {
+        this(employeeId, firstName, lastName, "Unassigned",
+             new ContactInfo(), 0.0);
+    }
+
+    @Override
+    public double calculatePay() {
+        return annualSalary / 52;
     }
 
     public double getAnnualSalary() {
@@ -25,17 +37,11 @@ public class SalariedEmployee extends Employee implements Payable {
         this.annualSalary = annualSalary;
     }
 
-    // Interface: this method is required by Payable
-    @Override
-    public double calculatePay() {
-        return annualSalary / 12.0;
-    }
-
     @Override
     public String toString() {
-        return super.toString() + "\n"
-                + "Employee Type: Salaried\n"
-                + "Annual Salary: $" + annualSalary + "\n"
-                + "Monthly Pay: $" + calculatePay();
+        return "Salaried Employee\n"
+             + super.toString() + "\n"
+             + "Annual Salary: $" + annualSalary + "\n"
+             + "Weekly Pay: $" + calculatePay() + "\n";
     }
 }

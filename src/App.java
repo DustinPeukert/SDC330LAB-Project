@@ -1,85 +1,61 @@
 /*
  * Name: Dustin Peukert
- * Date: 4/19/26
+ * Date: 4/26/26
  *
- * This is the main application file for project week 2.
- * It displays a title, welcome message, basic instructions,
- * creates employee objects with realistic information, and
- * demonstrates inheritance, composition, an interface,
- * and polymorphism.
-*/
+ * This is the main application class for the Employee
+ * Management System. It demonstrates inheritance,
+ * composition, polymorphism, abstract classes,
+ * interfaces, constructors, and access specifiers.
+ */
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class App {
-    public static void main(String[] args) throws Exception {
-        Scanner input = new Scanner(System.in);
+    public static void main(String[] args) {
 
-        // Project week/title/name indicator
-        System.out.println("Project Week 2 - Employee Management Application");
-        System.out.println("Dustin Peukert");
-        System.out.println("-----------------------------------------------");
-
-        // Welcome message and simple instructions
-        System.out.println("Welcome to the Employee Management Application.");
-        System.out.println("This week 2 version demonstrates inheritance, composition,");
-        System.out.println("an interface, and polymorphism.");
-        System.out.println("Press Enter to display sample employee information.");
-        input.nextLine();
-
-        // Composition: Employee objects contain ContactInfo objects
-        ContactInfo contact1 = new ContactInfo("757-555-1234", "john.smith@company.com");
-        ContactInfo contact2 = new ContactInfo("757-555-5678", "sarah.jones@company.com");
-        ContactInfo contact3 = new ContactInfo("757-555-9012", "mike.turner@company.com");
-
-        // Inheritance: child classes extend Employee
-        HourlyEmployee emp1 = new HourlyEmployee(
-            1001, "John", "Smith", "Warehouse", contact1, 18.50, 40
-        );
-
-        SalariedEmployee emp2 = new SalariedEmployee(
-            1002, "Sarah", "Jones", "Human Resources", contact2, 62000
-        );
-
-        CommissionEmployee emp3 = new CommissionEmployee(
-            1003, "Mike", "Turner", "Sales", contact3, 0.10, 8500
-        );
-
-        // Polymorphism: different employee objects stored in one Employee list
+        // Polymorphism: all stored as Employee type
         ArrayList<Employee> employees = new ArrayList<Employee>();
-        employees.add(emp1);
-        employees.add(emp2);
-        employees.add(emp3);
 
-        System.out.println("\nAll Employee Information");
-        System.out.println("------------------------");
+        // Contact information objects (composition)
+        ContactInfo contact1 = new ContactInfo("555-1234", "john@company.com");
+        ContactInfo contact2 = new ContactInfo("555-5678", "sarah@company.com");
+        ContactInfo contact3 = new ContactInfo("555-9999", "mike@company.com");
 
-        // Polymorphism: same method call works on different child class objects
+        // Full constructor examples
+        Employee hourlyEmployee = new HourlyEmployee(
+            1001, "John", "Smith", "Sales",
+            contact1, 20.50, 40
+        );
+
+        Employee salariedEmployee = new SalariedEmployee(
+            1002, "Sarah", "Johnson", "Management",
+            contact2, 78000
+        );
+
+        Employee commissionEmployee = new CommissionEmployee(
+            1003, "Mike", "Brown", "Marketing",
+            contact3, 0.10, 15000
+        );
+
+        // Partial constructor examples
+        Employee partialHourly = new HourlyEmployee(2001, "Default", "Hourly");
+        Employee partialSalary = new SalariedEmployee(2002, "Default", "Salary");
+        Employee partialCommission = new CommissionEmployee(2003, "Default", "Commission");
+
+        // Add all employees to list
+        employees.add(hourlyEmployee);
+        employees.add(salariedEmployee);
+        employees.add(commissionEmployee);
+        employees.add(partialHourly);
+        employees.add(partialSalary);
+        employees.add(partialCommission);
+
+        // Display all employees
+        System.out.println("Dustin - Week 3 SDC330Lab Employee Management System\n");
+
         for (Employee employee : employees) {
-            printEmployeeInfo(employee);
-            System.out.println();
+            System.out.println(employee);
+            System.out.println("-----------------------------------");
         }
-
-        // Interface: objects can also be treated as Payable
-        // This is mostly to show that it can be done as another implementation
-        // of polymorphism. This will likely not be kept in the final submission.
-        ArrayList<Payable> payableEmployees = new ArrayList<Payable>();
-        payableEmployees.add(emp1);
-        payableEmployees.add(emp2);
-        payableEmployees.add(emp3);
-
-        System.out.println("Calculated Pay Information");
-        System.out.println("--------------------------");
-
-        for (Payable payable : payableEmployees) {
-            System.out.println("Pay Amount: $" + payable.calculatePay());
-        }
-
-        input.close();
-    }
-
-    public static void printEmployeeInfo(Employee employee) {
-        System.out.println(employee);
     }
 }

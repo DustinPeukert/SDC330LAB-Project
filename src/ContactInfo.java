@@ -1,20 +1,29 @@
 /*
  * Name: Dustin Peukert
- * Date: 4/19/26
+ * Date: 4/26/26
  *
  * This class stores contact information for an employee.
- * It is used to demonstrate composition in the project.
-*/
+ * It demonstrates composition because Employee objects use
+ * ContactInfo objects. This class also uses constructor
+ * overloading for flexibility.
+ */
 
 public class ContactInfo {
     private String phoneNumber;
     private String emailAddress;
 
+    // Full constructor
     public ContactInfo(String phoneNumber, String emailAddress) {
         this.phoneNumber = phoneNumber;
         this.emailAddress = emailAddress;
     }
 
+    // No-arg constructor
+    public ContactInfo() {
+        this("N/A", "N/A");
+    }
+
+    // Getters and setters
     public String getPhoneNumber() {
         return phoneNumber;
     }
@@ -33,6 +42,7 @@ public class ContactInfo {
 
     @Override
     public String toString() {
-        return "Phone: " + phoneNumber + "\n" + "Email: " + emailAddress;
+        return "Phone: " + phoneNumber + "\n"
+             + "Email: " + emailAddress;
     }
 }

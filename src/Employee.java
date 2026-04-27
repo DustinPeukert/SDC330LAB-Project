@@ -1,12 +1,14 @@
 /*
  * Name: Dustin Peukert
- * Date: 4/19/26
+ * Date: 4/26/26
  *
- * This is the base Employee class. It stores general employee
- * information and is used to demonstrate inheritance.
-*/
+ * This abstract class serves as the base Employee class for the project.
+ * It stores shared employee information and demonstrates abstraction by
+ * providing common properties/methods while requiring child classes to
+ * implement calculatePay(). It also implements the Payable interface.
+ */
 
-public class Employee {
+public abstract class Employee implements Payable {
     private int employeeId;
     private String firstName;
     private String lastName;
@@ -15,6 +17,7 @@ public class Employee {
     // Composition: Employee has a ContactInfo object
     private ContactInfo contactInfo;
 
+    // Full constructor
     public Employee(int employeeId, String firstName, String lastName,
                     String department, ContactInfo contactInfo) {
         this.employeeId = employeeId;
@@ -24,6 +27,23 @@ public class Employee {
         this.contactInfo = contactInfo;
     }
 
+    // No-arg constructor with safe default values
+    public Employee() {
+        this(0, "Unknown", "Unknown", "Unassigned",
+             new ContactInfo("N/A", "N/A"));
+    }
+
+    // Partial constructor
+    public Employee(int employeeId, String firstName, String lastName) {
+        this(employeeId, firstName, lastName, "Unassigned",
+             new ContactInfo("N/A", "N/A"));
+    }
+
+    // Abstract method: every child class must define its own pay calculation
+    @Override
+    public abstract double calculatePay();
+
+    // Getters and setters
     public int getEmployeeId() {
         return employeeId;
     }
@@ -64,11 +84,12 @@ public class Employee {
         this.contactInfo = contactInfo;
     }
 
+    // Shared output formatting for all employee types
     @Override
     public String toString() {
         return "Employee ID: " + employeeId + "\n"
-                + "Name: " + firstName + " " + lastName + "\n"
-                + "Department: " + department + "\n"
-                + contactInfo;
+             + "Name: " + firstName + " " + lastName + "\n"
+             + "Department: " + department + "\n"
+             + contactInfo;
     }
 }
